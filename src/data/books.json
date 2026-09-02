@@ -130,6 +130,76 @@
     "note": ""
   },
   {
+    "slug": "addie",
+    "title": "The Invisible Life of Addie LaRue",
+    "author": "V. E. Schwab",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-addie.jpg",
+    "note": ""
+  },
+  {
+    "slug": "tb",
+    "title": "Everything Is Tuberculosis",
+    "author": "John Green",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-tb.jpg",
+    "note": ""
+  },
+  {
+    "slug": "night-circus",
+    "title": "The Night Circus",
+    "author": "Erin Morgenstern",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-night-circus.jpg",
+    "note": ""
+  },
+  {
+    "slug": "naturals",
+    "title": "The Naturals",
+    "author": "Jennifer Lynn Barnes",
+    "status": "Up next",
+    "series": "The Naturals",
+    "seriesCount": 4,
+    "cover": "bk-naturals.jpg",
+    "note": ""
+  },
+  {
+    "slug": "ninth-house",
+    "title": "Ninth House",
+    "author": "Leigh Bardugo",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-ninth-house.jpg",
+    "note": ""
+  },
+  {
+    "slug": "jasmine",
+    "title": "The Jasmine Throne",
+    "author": "Tasha Suri",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-jasmine.jpg",
+    "note": ""
+  },
+  {
+    "slug": "priory",
+    "title": "The Priory of the Orange Tree",
+    "author": "Samantha Shannon",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-priory.jpg",
+    "note": ""
+  },
+  {
     "slug": "love-hyp",
     "title": "The Love Hypothesis",
     "author": "Ali Hazelwood",
