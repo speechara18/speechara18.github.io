@@ -1,0 +1,13 @@
+{
+  "name": "speechara18.github.io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "refresh:listening": "node scripts/refresh-listening.mjs",
+    "refresh:covers": "node scripts/refresh-covers.mjs"
+  }
+}
