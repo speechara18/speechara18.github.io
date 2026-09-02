@@ -11,7 +11,6 @@ const { publications, labs } = data;
   <div class="head"><h2>Publications</h2><span class="bar"></span></div>
 
   {publications.map((p, i) => (
-    <>
       <article class="pub">
         <div class="pub__main">
           <div class="pub__tags">
@@ -35,8 +34,6 @@ const { publications, labs } = data;
           <div class="pub__at">{p.advisor}</div>
         </aside>
       </article>
-      {i === 0 && <div class="rule-3"></div>}
-    </>
   ))}
 </section>
 
@@ -65,6 +62,8 @@ const { publications, labs } = data;
   .runhead__l { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
   .pub { display: flex; gap: 40px; padding: 34px 0 0; }
+  /* the divider between publications is gone, so the gap has to carry the separation */
+  .pub + .pub { padding-top: 52px; }
   .pub__main { flex-grow: 1; min-width: 0; }
   .pub__tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .pub__title {

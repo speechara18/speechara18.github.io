@@ -2,19 +2,29 @@
 import data from '../data/listening.json';
 const { playlists, artists, concerts, totalPlaylists } = data;
 const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, ti })));
+const clock = (ms) => {
+  const s = Math.max(0, Math.round(ms / 1000));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+};
 ---
 
 <section id="listening" class="wrap">
   <div class="head"><h2>Listening</h2><span class="bar"></span></div>
 
-  <div class="deck" id="deck" data-playlists={JSON.stringify(playlists.map((p) => ({ id: p.id, name: p.name, tracks: p.tracks.map((t) => ({ id: t.id, title: t.title, artist: t.artist, ms: t.ms })) })))}>
-    <!-- playlists + concerts -->
+  <div class="deck" id="deck">
     <div class="deck__left">
       <div class="lbl">Playlists</div>
-      <ul class="sleeves" id="sleeves">
+      <ul class="sleeves">
         {playlists.map((p, i) => (
           <li>
-            <button class="sleeve" type="button" data-list={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <button
+              class="sleeve"
+              type="button"
+              data-list={i}
+              data-playlist-id={p.id}
+              data-playlist-name={p.name}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
               <span class="sleeve__art"><img src={`/img/${p.cover}`} alt="" width="52" height="52" loading="lazy" /></span>
               <span class="sleeve__meta">
                 <span class="mono sleeve__now">Now playing</span>
@@ -37,18 +47,24 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
       </div>
     </div>
 
-    <!-- the turntable -->
     <div class="deck__mid">
       <button class="arm" id="arm" type="button" aria-label="Play or pause"></button>
       <span class="pivot" aria-hidden="true"></span>
 
       <div class="platterwrap" id="platter-hit" role="button" tabindex="0" aria-label="Play or pause">
         <div class="disc">
-          <div class="platter" id="platter">
+          <div class="platter">
             <div class="platter__screen"></div>
             <div class="label">
               {flat.map((t) => (
-                <img src={`/img/${t.art}`} alt="" data-li={t.li} data-ti={t.ti} loading="lazy" />
+                <img
+                  src={`/img/${t.art}`}
+                  alt=""
+                  data-li={t.li}
+                  data-ti={t.ti}
+                  class:list={[{ 'is-on': t.li === 0 && t.ti === 0 }]}
+                  loading="lazy"
+                />
               ))}
             </div>
             <span class="spindle"></span>
@@ -62,14 +78,14 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
 
       <div class="transport">
         <button class="btn" id="prev" type="button" aria-label="Previous track">
-          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4v12M16 4L7 10l9 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4v12M16 4L7 10l9 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>
         </button>
         <button class="btn btn--play" id="play" type="button" aria-label="Play" aria-pressed="false">
-          <svg class="icon-play" width="25" height="25" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5l12 6.5-12 6.5z" fill="currentColor"/></svg>
-          <svg class="icon-pause" width="25" height="25" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 3.5v13M14 3.5v13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          <svg class="icon icon--play" width="25" height="25" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5l12 6.5-12 6.5z" fill="currentColor"></path></svg>
+          <svg class="icon icon--pause" width="25" height="25" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13M14 3.5v13" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
         </button>
         <button class="btn" id="next" type="button" aria-label="Next track">
-          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4v12M4 4l9 6-9 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4v12M4 4l9 6-9 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>
         </button>
       </div>
 
@@ -77,21 +93,34 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
         <div class="scrub__track"><div class="scrub__fill" id="scrub-fill"></div></div>
         <div class="scrub__times">
           <span class="mono" id="elapsed">0:00</span>
-          <span class="mono scrub__total" id="duration">0:00</span>
+          <span class="mono scrub__total" id="duration">{clock(playlists[0].tracks[0].ms)}</span>
         </div>
       </div>
-
-      <!-- Spotify does the actual playing; this is the engine behind the deck -->
-      <div class="embed" id="embed-host"></div>
     </div>
 
-    <!-- liner notes -->
     <aside class="liner">
       <div class="mono liner__head">Liner notes</div>
       <div class="liner__body">
         <div class="lbl">Tracklist</div>
-        <ol class="tracks" id="tracks"></ol>
-        <p class="mono liner__more" id="more"></p>
+        <ol class="tracks">
+          {playlists.map((p, li) => p.tracks.map((t, ti) => (
+            <li class="tracks__item" data-li={li} hidden={li !== 0}>
+              <button
+                class:list={['track', { 'is-current': li === 0 && ti === 0 }]}
+                type="button"
+                data-li={li}
+                data-ti={ti}
+                data-track-id={t.id}
+                data-artist={t.artist}
+              >
+                <span class="track__n">{String(ti + 1).padStart(2, '0')}</span>
+                <span class="track__t">{t.title}</span>
+                <span class="track__len">{clock(t.ms)}</span>
+              </button>
+            </li>
+          )))}
+        </ol>
+        <p class="mono liner__more" id="more">First {playlists[0].tracks.length} of the playlist</p>
 
         <div class="lbl liner__section">On heavy rotation</div>
         <div class="artists">
@@ -117,10 +146,16 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
       </div>
     </aside>
   </div>
+
+  <!--
+    Spotify's player must stay in the document to keep playing, so it is parked
+    off-screen rather than hidden: display:none or visibility:hidden stops playback.
+  -->
+  <div class="embed" id="embed-host" aria-hidden="true"></div>
 </section>
 
 <style>
-  section { padding-bottom: 34px; }
+  section { padding-bottom: 34px; position: relative; }
   .deck { display: flex; gap: 40px; align-items: flex-start; padding-top: 38px; }
 
   .deck__left { width: 290px; flex-shrink: 0; }
@@ -134,10 +169,10 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
   .sleeve:hover { transform: translateX(5px); }
   .sleeve[aria-pressed='true'] { background: var(--accent); box-shadow: 6px 6px 0 var(--text); }
   .sleeve[aria-pressed='true'] .sleeve__name { color: var(--on-accent); }
-  .sleeve[aria-pressed='true'].is-playing .sleeve__now { display: block; color: var(--on-accent); }
   .sleeve__art { width: 52px; height: 52px; flex-shrink: 0; border: 2px solid var(--text); overflow: hidden; }
   .sleeve__meta { min-width: 0; }
-  .sleeve__now { display: none; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sleeve__now { display: none; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-accent); }
+  .deck.is-playing .sleeve[aria-pressed='true'] .sleeve__now { display: block; }
   .sleeve__name { display: block; font-size: 14px; line-height: 1.16; margin-top: 3px; }
   .deck__hint { font-size: 11px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; }
 
@@ -150,8 +185,8 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
 
   .deck__mid { flex-grow: 1; display: flex; flex-direction: column; align-items: center; position: relative; padding-top: 70px; }
 
-  /* pivot at the platter's top-right; 0deg parks it horizontal and clear,
-     -28deg drops the stylus 114px from the spindle, between label and rim */
+  /* pivot at the platter's top-right: 0deg parks the arm horizontal and clear of the
+     rim, -28deg lands the stylus 114px from the spindle, between label and rim */
   .arm {
     position: absolute; top: 38px; right: 110px; width: 210px; height: 12px;
     background: var(--text); transform-origin: right center; transform: rotate(0deg);
@@ -199,6 +234,10 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
   }
   .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--text); }
   .btn--play { width: 74px; height: 74px; background: var(--accent); color: var(--on-accent); box-shadow: 6px 6px 0 var(--text); }
+  /* the `hidden` attribute is ignored on an <svg>, so the icons swap by class */
+  .icon--pause { display: none; }
+  .deck.is-playing .icon--play { display: none; }
+  .deck.is-playing .icon--pause { display: block; }
 
   .scrub { width: 372px; max-width: 100%; margin-top: 22px; }
   .scrub__track { height: 14px; border: 3px solid var(--text); background: var(--card); }
@@ -206,23 +245,22 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
   .scrub__times { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; }
   .scrub__total { color: var(--muted); }
 
-  .embed { width: 372px; max-width: 100%; margin-top: 18px; }
-  .embed iframe { border: 3px solid var(--text); display: block; }
+  .embed { position: absolute; left: -10000px; top: 0; width: 360px; height: 80px; overflow: hidden; }
 
   .liner { width: 336px; flex-shrink: 0; border: 3px solid var(--text); background: var(--card); box-shadow: 9px 9px 0 var(--accent); }
   .liner__head { background: var(--text); color: var(--ground); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 10px 16px; }
   .liner__body { padding: 18px 18px 22px; }
+
   .tracks { list-style: none; margin: 10px 0 0; padding: 0; border-top: 2px solid var(--rule); }
   .track {
     display: flex; align-items: baseline; gap: 12px; width: 100%;
-    padding: 9px 0; border-bottom: 1px solid var(--hair);
-    background: none; border-left: 0; border-right: 0; border-top: 0;
-    color: inherit; font: inherit; text-align: left; cursor: pointer;
+    padding: 9px 0; border: 0; border-bottom: 1px solid var(--hair);
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   }
   .track:hover { background: #1a2030; }
-  .track__n { width: 20px; flex-shrink: 0; font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
-  .track__t { flex-grow: 1; min-width: 0; font-size: 14px; line-height: 1.3; color: var(--body); }
-  .track__len { flex-shrink: 0; font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .track__n { width: 20px; flex-shrink: 0; font-family: 'Space Mono', 'Courier New', monospace; font-size: 11px; color: var(--muted); }
+  .track__t { flex-grow: 1; min-width: 0; font-family: 'Archivo', sans-serif; font-size: 14px; line-height: 1.3; color: var(--body); }
+  .track__len { flex-shrink: 0; font-family: 'Space Mono', 'Courier New', monospace; font-size: 11px; color: var(--muted); }
   .track.is-current .track__n { color: var(--accent-ink); }
   .track.is-current .track__t { color: var(--text); }
   .liner__more { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
@@ -264,136 +302,108 @@ const flat = playlists.flatMap((p, li) => p.tracks.map((t, ti) => ({ ...t, li, t
 <script>
   const deck = document.getElementById('deck');
   if (deck) {
-    const LISTS = JSON.parse(deck.dataset.playlists);
-    const clock = (ms) => {
-      const s = Math.max(0, Math.round(ms / 1000));
-      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    };
-
     const el = (id) => document.getElementById(id);
     const sleeves = [...document.querySelectorAll('.sleeve')];
     const labels = [...document.querySelectorAll('.label img')];
+    const rows = [...document.querySelectorAll('.track')];
+    const items = [...document.querySelectorAll('.tracks__item')];
     const playBtn = el('play');
-    const iconPlay = playBtn.querySelector('.icon-play');
-    const iconPause = playBtn.querySelector('.icon-pause');
+
+    // Everything the transport needs is already on the rendered rows, so there is no
+    // JSON blob in the bundle and the markup stays the single source of truth.
+    const count = [];
+    rows.forEach((r) => { const i = Number(r.dataset.li); count[i] = (count[i] || 0) + 1; });
 
     let li = 0;
     let ti = 0;
     let playing = false;
     let controller = null;
-    let ticker = null;
-    let ms = 0;
+    let wantPlay = false;
 
-    const current = () => LISTS[li].tracks[ti];
+    const rowAt = (a, b) => rows.find((r) => Number(r.dataset.li) === a && Number(r.dataset.ti) === b);
 
-    function paintTrackList() {
-      const ol = el('tracks');
-      ol.innerHTML = '';
-      LISTS[li].tracks.forEach((t, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'track' + (i === ti ? ' is-current' : '');
-        b.innerHTML =
-          '<span class="track__n">' + String(i + 1).padStart(2, '0') + '</span>' +
-          '<span class="track__t"></span>' +
-          '<span class="track__len">' + clock(t.ms) + '</span>';
-        b.querySelector('.track__t').textContent = t.title;
-        b.addEventListener('click', () => select(li, i, true));
-        const item = document.createElement('li');
-        item.appendChild(b);
-        ol.appendChild(item);
-      });
-      el('more').textContent = 'First ' + LISTS[li].tracks.length + ' of the playlist';
+    function setPlaying(v) {
+      playing = v;
+      deck.classList.toggle('is-playing', v);
+      playBtn.setAttribute('aria-pressed', String(v));
+      playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play');
     }
 
     function paint() {
-      const t = current();
-      el('from-list').textContent = 'From ' + LISTS[li].name;
-      el('track-title').textContent = t.title;
-      el('track-artist').textContent = t.artist;
-      el('duration').textContent = clock(t.ms);
-      el('elapsed').textContent = clock(ms);
-      el('scrub-fill').style.width = (t.ms ? Math.min(100, (ms / t.ms) * 100) : 0) + '%';
-      el('open-spotify').href = 'https://open.spotify.com/playlist/' + LISTS[li].id;
+      const row = rowAt(li, ti);
+      const sleeve = sleeves[li];
+      el('from-list').textContent = 'From ' + sleeve.dataset.playlistName;
+      el('track-title').textContent = row.querySelector('.track__t').textContent;
+      el('track-artist').textContent = row.dataset.artist;
+      el('duration').textContent = row.querySelector('.track__len').textContent;
+      el('elapsed').textContent = '0:00';
+      el('scrub-fill').style.width = '0%';
+      el('more').textContent = 'First ' + count[li] + ' of the playlist';
+      el('open-spotify').href = 'https://open.spotify.com/playlist/' + sleeve.dataset.playlistId;
 
-      deck.classList.toggle('is-playing', playing);
-      playBtn.setAttribute('aria-pressed', String(playing));
-      playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      iconPlay.hidden = playing;
-      iconPause.hidden = !playing;
-
-      sleeves.forEach((s, i) => {
-        s.setAttribute('aria-pressed', String(i === li));
-        s.classList.toggle('is-playing', i === li && playing);
-      });
-      labels.forEach((img) => {
-        img.classList.toggle('is-on', Number(img.dataset.li) === li && Number(img.dataset.ti) === ti);
-      });
-      [...document.querySelectorAll('.track')].forEach((b, i) => b.classList.toggle('is-current', i === ti));
-    }
-
-    // Spotify's iframe API is the only way to play real audio without a server:
-    // no token, no secret, and it respects the listener's own Premium session.
-    window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      IFrameAPI.createController(
-        el('embed-host'),
-        { uri: 'spotify:track:' + current().id, width: '100%', height: 80 },
-        (c) => {
-          controller = c;
-          c.addListener('playback_update', (e) => {
-            ms = e.data.position;
-            const t = current();
-            el('elapsed').textContent = clock(ms);
-            el('scrub-fill').style.width = (t.ms ? Math.min(100, (ms / t.ms) * 100) : 0) + '%';
-            const isPaused = e.data.isPaused;
-            if (playing === isPaused) { playing = !isPaused; paint(); }
-          });
-        },
+      sleeves.forEach((s, i) => s.setAttribute('aria-pressed', String(i === li)));
+      items.forEach((it) => { it.hidden = Number(it.dataset.li) !== li; });
+      rows.forEach((r) => r.classList.toggle('is-current', r === row));
+      labels.forEach((img) =>
+        img.classList.toggle('is-on', Number(img.dataset.li) === li && Number(img.dataset.ti) === ti),
       );
-    };
-
-    function loadCurrent(autoplay) {
-      ms = 0;
-      if (controller) controller.loadUri('spotify:track:' + current().id, !autoplay);
-      paintTrackList();
-      paint();
     }
 
-    function select(nextLi, nextTi, autoplay) {
-      const listChanged = nextLi !== li;
+    function load(nextLi, nextTi, autoplay) {
       li = nextLi;
       ti = nextTi;
-      if (autoplay) playing = true;
-      loadCurrent(autoplay);
-      if (listChanged) paintTrackList();
+      wantPlay = !!autoplay;
+      paint();
+      if (controller) controller.loadUri('spotify:track:' + rowAt(li, ti).dataset.trackId);
+      else setPlaying(false);
     }
 
     function step(d) {
-      const n = LISTS[li].tracks.length;
-      select(li, (ti + d + n) % n, true);
+      const n = count[li];
+      load(li, (ti + d + n) % n, true);
     }
 
     function toggle() {
-      playing = !playing;
-      if (controller) controller.togglePlay();
-      paint();
-      // when the embed cannot play (no session), keep the deck honest by not pretending
-      if (!controller) playing = false;
+      if (!controller) return; // no player yet — never pretend to be playing
+      controller.togglePlay();
+      setPlaying(!playing); // optimistic; playback_update below is authoritative
     }
 
     el('prev').addEventListener('click', () => step(-1));
     el('next').addEventListener('click', () => step(1));
     playBtn.addEventListener('click', toggle);
     el('arm').addEventListener('click', toggle);
+
     const hit = el('platter-hit');
     hit.addEventListener('click', toggle);
     hit.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
     });
-    sleeves.forEach((s, i) => s.addEventListener('click', () => select(i, 0, true)));
 
-    paintTrackList();
-    paint();
+    rows.forEach((r) => r.addEventListener('click', () => load(Number(r.dataset.li), Number(r.dataset.ti), true)));
+    sleeves.forEach((s, i) => s.addEventListener('click', () => load(i, 0, true)));
+
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      IFrameAPI.createController(
+        el('embed-host'),
+        { uri: 'spotify:track:' + rows[0].dataset.trackId, width: 360, height: 80 },
+        (c) => {
+          controller = c;
+          c.addListener('playback_update', (e) => {
+            const d = e.data;
+            setPlaying(!d.isPaused);
+            // a freshly loaded track arrives paused; start it once, then stop asking
+            if (wantPlay && d.isPaused) { wantPlay = false; c.togglePlay(); return; }
+            if (!d.isPaused) wantPlay = false;
+            if (d.duration) {
+              const s = Math.floor(d.position / 1000);
+              el('elapsed').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+              el('scrub-fill').style.width = Math.min(100, (d.position / d.duration) * 100) + '%';
+            }
+          });
+        },
+      );
+    };
 
     const api = document.createElement('script');
     api.src = 'https://open.spotify.com/embed/iframe-api/v1';

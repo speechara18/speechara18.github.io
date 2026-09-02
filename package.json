@@ -9,5 +9,8 @@
     "preview": "astro preview",
     "refresh:listening": "node scripts/refresh-listening.mjs",
     "refresh:covers": "node scripts/refresh-covers.mjs"
+  },
+  "devDependencies": {
+    "astro": "^7.2.10"
   }
 }
