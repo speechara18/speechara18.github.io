@@ -1,0 +1,224 @@
+---
+import site from '../data/site.json';
+const { name, nameTelugu, blurb, currently, coverPrints, teluguPrints } = site;
+---
+
+<section id="top" class="cover">
+  <div class="wash" aria-hidden="true"><div class="wash__fill"></div></div>
+
+  <div class="wrap cover__grid">
+    <div class="cover__left">
+      <!-- double-click swaps the script; the magenta plate tracks the pointer -->
+      <div
+        class="nameblock"
+        id="nameblock"
+        title="Double-click"
+        data-latin-first={name.first}
+        data-latin-last={name.last}
+        data-telugu-first={nameTelugu.first}
+        data-telugu-last={nameTelugu.last}
+      >
+        <div class="nameblock__row">
+          <div class="nameblock__lines">
+            <div class="line"><span class="line__ghost" aria-hidden="true">{name.first}</span><span class="line__top">{name.first}</span></div>
+            <div class="line"><span class="line__ghost" aria-hidden="true">{name.last}</span><span class="line__top">{name.last}</span></div>
+          </div>
+
+          <div class="telugu-prints" id="telugu-prints" hidden>
+            {teluguPrints.map((p) => (
+              <div class="telugu-prints__slot">
+                <div class="print" style={`transform: rotate(${p.rotate}deg);`}>
+                  <div class="well" style="height: 168px;">
+                    <img src={`/img/${p.image}`} alt={p.caption} loading="lazy" width="525" height="700" />
+                    <div class="gloss"></div>
+                  </div>
+                  <div class="cap">{p.caption}</div>
+                </div>
+                <div class="tape" style="width: 54px; height: 17px; top: -7px; left: 52px; transform: rotate(-5deg);"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p class="ser cover__blurb">{blurb}</p>
+
+      <div class="cover__now">
+        <div class="lbl cover__nowlabel">{currently.label}</div>
+        <div class="mono cover__nowline">{currently.line}</div>
+      </div>
+    </div>
+
+    <div class="cover__collage">
+      {coverPrints.map((p) => (
+        <>
+          <div
+            class="print cover__print"
+            style={`width: ${p.w}px; height: ${p.h}px; top: ${p.top}px; left: ${p.left}px; transform: rotate(${p.rotate}deg);`}
+          >
+            <div class="well">
+              <img src={`/img/${p.image}`} alt={p.caption} loading="lazy" />
+              <div class="gloss"></div>
+            </div>
+            <div class="cap">{p.caption}</div>
+          </div>
+          <div class="tape" style={`width: 70px; height: 20px; top: ${p.top - 10}px; left: ${p.tape}px; transform: rotate(${-p.rotate}deg);`}></div>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cover { position: relative; padding-bottom: 40px; }
+
+  /* masked on all four sides so it dissolves into the black instead of ending on an edge */
+  .wash {
+    position: absolute;
+    top: 30px;
+    right: -200px;
+    width: 1060px;
+    height: 690px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+    -webkit-mask-image: radial-gradient(56% 56% at 54% 46%, #000 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 84%);
+    mask-image: radial-gradient(56% 56% at 54% 46%, #000 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 84%);
+  }
+  .wash__fill {
+    position: absolute;
+    inset: -15%;
+    filter: blur(66px);
+    animation: wash 26s ease-in-out infinite;
+    background-image:
+      radial-gradient(44% 50% at 32% 32%, var(--accent) 0%, rgba(232,54,127,0) 66%),
+      radial-gradient(40% 46% at 70% 64%, var(--violet) 0%, rgba(123,77,255,0) 68%),
+      radial-gradient(36% 44% at 52% 90%, var(--cyan) 0%, rgba(34,211,238,0) 70%);
+  }
+  @keyframes wash {
+    0% { transform: scale(1.25) translate(0, 0); }
+    50% { transform: scale(1.5) translate(-5%, 4%); }
+    100% { transform: scale(1.25) translate(0, 0); }
+  }
+
+  .cover__grid { display: flex; gap: 48px; align-items: flex-start; padding-top: 38px; }
+  .cover__left { width: 772px; flex-shrink: 0; position: relative; z-index: 5; }
+
+  .nameblock { user-select: none; cursor: default; }
+  .nameblock__row { display: flex; align-items: flex-end; gap: 30px; }
+  .nameblock__lines { flex-shrink: 0; }
+
+  .line {
+    position: relative;
+    transform-origin: left center;
+    font-family: 'Archivo Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(56px, 8.6vw, 124px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .line + .line { margin-top: 12px; }
+  .line__top { position: relative; }
+  .line__ghost {
+    position: absolute;
+    inset: 0;
+    color: var(--accent);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Telugu is 7 clusters against 16 Latin letters, so it needs a nudge of width */
+  .nameblock[data-script='telugu'] .line {
+    font-family: 'Anek Telugu', 'Archivo Black', sans-serif;
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: clamp(48px, 7.2vw, 116px);
+    line-height: 1.16;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    transform: scaleX(1.12);
+  }
+
+  .telugu-prints { display: flex; gap: 16px; flex-shrink: 0; margin-bottom: 6px; }
+  .telugu-prints[hidden] { display: none; }
+  .telugu-prints__slot { position: relative; width: 166px; animation: popin 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes popin { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+  .cover__blurb {
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.34;
+    color: var(--body);
+    max-width: 580px;
+    margin: 30px 0 0;
+  }
+  .cover__now { margin-top: 18px; }
+  .cover__nowlabel { color: var(--accent-ink); }
+  .cover__nowline { font-size: 13px; line-height: 1.6; margin-top: 6px; color: var(--muted); }
+
+  .cover__collage { flex-grow: 1; min-width: 0; position: relative; height: 452px; z-index: 1; }
+  .cover__print { position: absolute; }
+
+  @media (max-width: 1200px) {
+    .cover__grid { flex-direction: column; }
+    .cover__left { width: 100%; }
+    .cover__collage { width: 100%; height: auto; display: flex; flex-wrap: wrap; gap: 24px; }
+    .cover__print { position: static !important; width: min(260px, 44vw) !important; height: 300px !important; }
+    .cover__collage .tape { display: none; }
+    .wash { display: none; }
+  }
+  @media (max-width: 700px) {
+    .nameblock__row { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .telugu-prints__slot { width: 140px; }
+  }
+</style>
+
+<script>
+  const block = document.getElementById('nameblock');
+  const prints = document.getElementById('telugu-prints');
+  if (block && prints) {
+    const tops = block.querySelectorAll('.line__top');
+    const ghosts = block.querySelectorAll('.line__ghost');
+    const d = block.dataset;
+    let telugu = false;
+
+    // Pointer-tracked misregistration. Capped at 6px and 0.7deg: enough to read as a
+    // second ink plate, never enough to blur the letterforms.
+    const REACH = 6;
+    const SPIN = 0.7;
+    let frame = null;
+
+    const move = (e) => {
+      if (frame !== null) return;
+      const x = e.clientX;
+      const y = e.clientY;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        const clamp = (v) => (v < -1 ? -1 : v > 1 ? 1 : v);
+        const dx = clamp((x / window.innerWidth - 0.5) * 2);
+        const dy = clamp((y / window.innerHeight - 0.5) * 2);
+        const t = `translate(${(-dx * REACH).toFixed(1)}px, ${(-dy * REACH).toFixed(1)}px) rotate(${(-dx * SPIN).toFixed(2)}deg)`;
+        ghosts.forEach((g) => { g.style.transform = t; });
+      });
+    };
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('mousemove', move, { passive: true });
+    }
+
+    const setScript = (toTelugu) => {
+      telugu = toTelugu;
+      const first = telugu ? d.teluguFirst : d.latinFirst;
+      const last = telugu ? d.teluguLast : d.latinLast;
+      tops[0].textContent = first;
+      tops[1].textContent = last;
+      ghosts[0].textContent = first;
+      ghosts[1].textContent = last;
+      block.dataset.script = telugu ? 'telugu' : 'latin';
+      prints.hidden = !telugu;
+    };
+
+    block.addEventListener('dblclick', () => setScript(!telugu));
+  }
+</script>

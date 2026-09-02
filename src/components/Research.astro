@@ -1,0 +1,110 @@
+---
+import data from '../data/research.json';
+const { publications, labs } = data;
+---
+
+<section id="publications" class="wrap">
+  <div class="runhead">
+    <span class="mono runhead__l">Sathwika Peechara</span>
+    <span class="mono runhead__l">Publications</span>
+  </div>
+  <div class="head"><h2>Publications</h2><span class="bar"></span></div>
+
+  {publications.map((p, i) => (
+    <>
+      <article class="pub">
+        <div class="pub__main">
+          <div class="pub__tags">
+            <span class={`pill ${i === 0 ? 'pill--solid' : 'pill--ghost'}`}>{p.authorship}</span>
+            <span class="pill pill--ghost">{p.venue}</span>
+          </div>
+          <h3 class="blk pub__title">{p.title}</h3>
+          <p class="ser pub__summary">{p.summary}</p>
+          <p class="mono pub__venue">{p.venueFull}</p>
+          <div class="pub__links">
+            {p.links.map((l) => (
+              <a class="mono pub__link" href={l.href} target="_blank" rel="noopener">{l.text} ↗</a>
+            ))}
+            {p.pending && <span class="pill pill--dashed">{p.pending}</span>}
+          </div>
+        </div>
+        <aside class="pub__side">
+          <div class="lbl">Written at</div>
+          <div class="pub__at">{p.writtenAt.split('\n').map((l) => <div>{l}</div>)}</div>
+          <div class="lbl pub__sidelabel">Advisor</div>
+          <div class="pub__at">{p.advisor}</div>
+        </aside>
+      </article>
+      {i === 0 && <div class="rule-3"></div>}
+    </>
+  ))}
+</section>
+
+<section id="research" class="wrap">
+  <div class="head"><h2>Research</h2><span class="bar"></span></div>
+  <div class="labs">
+    {labs.map((l) => (
+      <article class={`lab ${l.current ? 'lab--current' : ''}`}>
+        <header class="lab__head">
+          <span class="mono lab__place">{l.place}</span>
+          <span class="mono lab__dates">{l.dates}</span>
+        </header>
+        <h3 class="blk lab__name">{l.name}</h3>
+        <div class="mono lab__role">{l.role}</div>
+        <p class="lab__summary">{l.summary}</p>
+        <footer class="lab__foot">
+          Advisor: {l.advisor}{l.mentors && <> · Mentor{l.mentors.includes(',') ? 's' : ''}: {l.mentors}</>}
+        </footer>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { padding-bottom: 8px; }
+  .runhead__l { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  .pub { display: flex; gap: 40px; padding: 34px 0 0; }
+  .pub__main { flex-grow: 1; min-width: 0; }
+  .pub__tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pub__title {
+    font-size: clamp(38px, 4.4vw, 62px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .pub__summary { font-size: clamp(20px, 2vw, 27px); line-height: 1.3; margin: 16px 0 0; max-width: 780px; }
+  .pub__venue { font-size: 12px; line-height: 1.6; margin: 18px 0 0; color: var(--body); }
+  .pub__links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .pub__link { font-size: 12px; letter-spacing: 0.06em; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .pub__side { width: 250px; flex-shrink: 0; border-left: 3px solid var(--text); padding-left: 22px; }
+  .pub__at { font-size: 17px; font-weight: 600; margin-top: 6px; line-height: 1.3; }
+  .pub__sidelabel { margin-top: 18px; }
+
+  .labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 30px; padding-bottom: 34px; }
+  .lab {
+    border: 3px solid var(--text);
+    background: var(--card);
+    padding: 22px 22px 24px;
+    box-shadow: 7px 7px 0 var(--text);
+  }
+  .lab--current { background: var(--accent); color: var(--on-accent); }
+  .lab--current .lab__place, .lab--current .lab__dates, .lab--current .lab__role { color: var(--on-accent); }
+  .lab--current .lab__foot { border-top-color: var(--on-accent); color: var(--on-accent); }
+  .lab__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .lab__place, .lab__dates { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .lab__name { font-size: 26px; line-height: 1.06; margin: 12px 0 0; text-transform: uppercase; }
+  .lab__role { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 10px; color: var(--accent-ink); }
+  .lab__summary { font-size: 16px; line-height: 1.55; margin: 12px 0 0; }
+  .lab__foot {
+    font-size: 13px; line-height: 1.5; margin-top: 12px; padding-top: 11px;
+    border-top: 2px solid var(--text); color: var(--body);
+  }
+
+  @media (max-width: 900px) {
+    .pub { flex-direction: column; gap: 22px; }
+    .pub__side { width: 100%; border-left: none; border-top: 3px solid var(--text); padding-left: 0; padding-top: 16px; }
+    .labs { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+import books from '../data/books.json';
+
+// spine height follows title length, so a long title never clips inside its spine
+const PALE = ['#2c5f6b', '#4a3d7a', '#7a3352', '#5c5480', '#c8c4d6', '#1f2533', '#3a4a63', '#463a5e'];
+const DARK = ['#1f2533', '#161b26', '#252b3a', '#1a2030', '#222839'];
+
+const spines = books.map((b, i) => {
+  const reading = b.status === 'Reading now';
+  const read = b.status === 'Read';
+  const len = b.title.length;
+  const h = read
+    ? Math.round(Math.max(206, Math.min(284, 56 + len * 8)))
+    : Math.round(Math.max(214, Math.min(300, 58 + len * 8.4)));
+  const bg = reading ? '#e8367f' : read ? DARK[i % DARK.length] : PALE[i % PALE.length];
+  const fg = reading ? '#0b0e14' : bg === '#c8c4d6' ? '#0b0e14' : read ? '#9d9aac' : '#f1eef6';
+  return { ...b, i, h, w: 41 + ((i * 7) % 12), bg, fg };
+});
+
+const shelves = [
+  { label: 'Reading &amp; up next', accent: true, items: spines.filter((b) => b.status !== 'Read') },
+  { label: 'Read', accent: false, items: spines.filter((b) => b.status === 'Read') },
+];
+---
+
+<section id="reading" class="wrap">
+  <div class="head"><h2>Reading</h2><span class="bar"></span></div>
+
+  <div class="library" id="library">
+    <div class="library__shelves">
+      {shelves.map((s) => (
+        <>
+          <div class="lbl shelf__label" style={s.accent ? 'color: var(--accent-ink);' : ''} set:html={s.label} />
+          <div class="shelf" style={`height: ${Math.max(...s.items.map((b) => b.h)) + 20}px;`}>
+            {s.items.map((b) => (
+              <button
+                class="spine"
+                type="button"
+                data-book={b.i}
+                aria-label={`${b.title} by ${b.author}`}
+                style={`width: ${b.w}px; height: ${b.h}px; background: ${b.bg}; color: ${b.fg};`}
+              >{b.title}</button>
+            ))}
+          </div>
+          <div class="plank"></div>
+          <div class="plank-lip"></div>
+        </>
+      ))}
+
+      <div class="reading__prints">
+        <div class="reading__slot" style="width: 232px;">
+          <div class="print" style="height: 290px; transform: rotate(-2.8deg);">
+            <div class="well"><img src="/img/ph-signing.jpg" alt="Katabasis, signed" loading="lazy" /><div class="gloss"></div></div>
+            <div class="cap">Katabasis, signed</div>
+          </div>
+          <div class="tape" style="width: 64px; height: 19px; top: -8px; left: 80px; transform: rotate(4deg);"></div>
+        </div>
+        <div class="reading__slot" style="width: 392px; margin-top: 18px;">
+          <div class="print" style="height: 268px; transform: rotate(1.6deg);">
+            <div class="well"><img src="/img/ph-library.jpg" alt="Home library" loading="lazy" /><div class="gloss"></div></div>
+            <div class="cap">home library courtesy of my sister</div>
+          </div>
+          <div class="tape" style="width: 68px; height: 19px; top: -8px; left: 160px; transform: rotate(-4deg);"></div>
+        </div>
+      </div>
+
+      <p class="mono library__note">
+        A series sits on the shelf as its first book. Covers come from the Apple Books catalogue at build time and are cached.
+      </p>
+    </div>
+
+    <aside class="panel">
+      <div class="mono panel__head">From the shelf</div>
+      <div class="panel__body">
+        <div class="panel__well">
+          <span class="mono panel__noart">No cover<br />on file</span>
+          {books.filter((b) => b.cover).map((b) => (
+            <img src={`/img/${b.cover}`} alt="" data-book={books.indexOf(b)} loading="lazy" />
+          ))}
+        </div>
+        <div class="panel__tags">
+          <span class="pill" id="panel-status"></span>
+          <span class="pill panel__series" id="panel-series" hidden>Series</span>
+        </div>
+        <h3 class="ser panel__title" id="panel-title"></h3>
+        <div class="lbl panel__author" id="panel-author"></div>
+        <div class="rule-1 panel__hr"></div>
+        <div class="lbl panel__noteslabel">Notes:</div>
+        <p class="ser panel__note" id="panel-note"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script define:vars={{ books }}>
+  const lib = document.getElementById('library');
+  if (lib) {
+    const el = (id) => document.getElementById(id);
+    const covers = [...document.querySelectorAll('.panel__well img')];
+    const spineButtons = [...document.querySelectorAll('.spine')];
+
+    function show(i) {
+      const b = books[i];
+      el('panel-title').textContent = b.title;
+      el('panel-author').textContent = b.series ? b.author + ' · ' + b.series : b.author;
+
+      const status = el('panel-status');
+      status.textContent = b.status;
+      status.className = 'pill ' + (b.status === 'Read' ? 'pill--quiet' : 'pill--solid');
+
+      el('panel-series').hidden = !b.series;
+
+      const note = el('panel-note');
+      note.textContent = b.note || '';
+      note.classList.toggle('is-empty', !b.note);
+      if (!b.note) note.textContent = 'Not written yet.';
+
+      covers.forEach((img) => img.classList.toggle('is-on', Number(img.dataset.book) === i));
+      spineButtons.forEach((s) => s.classList.toggle('is-current', Number(s.dataset.book) === i));
+    }
+
+    spineButtons.forEach((s) => s.addEventListener('click', () => show(Number(s.dataset.book))));
+    show(0);
+  }
+</script>
+
+<style>
+  section { padding-bottom: 34px; }
+  .library { display: flex; gap: 44px; align-items: flex-start; padding-top: 34px; }
+  .library__shelves { flex-grow: 1; min-width: 0; }
+  .shelf__label { display: block; margin-bottom: 26px; position: relative; z-index: 3; }
+  .shelf__label:not(:first-child) { margin-top: 34px; }
+
+  .shelf { display: flex; align-items: flex-end; gap: 7px; padding: 0 8px; }
+  .spine {
+    align-self: flex-end;
+    cursor: pointer;
+    border: 2px solid var(--ground);
+    box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600; font-size: 13px; letter-spacing: 0.01em; text-transform: uppercase;
+    padding: 16px 0; white-space: nowrap; overflow: hidden;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
+  }
+  .spine:hover { transform: rotate(180deg) translateY(14px); filter: brightness(1.22); }
+  .spine.is-current { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .plank { height: 5px; background: var(--text); }
+  .plank-lip { height: 10px; background: var(--card); border-left: 2px solid var(--text); border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); }
+
+  .reading__prints { display: flex; gap: 34px; align-items: flex-start; justify-content: center; margin: 34px 0 28px; }
+  .reading__slot { position: relative; flex-shrink: 0; }
+  .library__note { font-size: 12px; line-height: 1.6; color: var(--body); }
+
+  .panel { width: 342px; flex-shrink: 0; border: 3px solid var(--text); background: var(--card); box-shadow: 10px 10px 0 var(--accent); position: sticky; top: 100px; }
+  .panel__head { background: var(--text); color: var(--ground); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 9px 16px; }
+  .panel__body { padding: 18px 18px 22px; }
+  .panel__well { position: relative; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; background: var(--card); border: 3px solid var(--text); }
+  .panel__well img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms ease; }
+  .panel__well img.is-on { opacity: 1; }
+  .panel__noart {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rule);
+    text-align: center; line-height: 1.8;
+  }
+  .panel__tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .panel__series { background: #c8c4d6; color: var(--on-accent); }
+  .panel__title { font-size: 30px; line-height: 1.1; margin: 12px 0 0; }
+  .panel__author { margin-top: 8px; }
+  .panel__hr { margin-top: 18px; background: var(--rule); height: 2px; }
+  .panel__noteslabel { margin-top: 16px; }
+  .panel__note { font-size: 21px; line-height: 1.36; margin: 8px 0 0; color: var(--body); }
+  .panel__note.is-empty { color: var(--rule); font-style: italic; }
+
+  @media (max-width: 1100px) {
+    .library { flex-direction: column; }
+    .panel { width: 100%; position: static; }
+    .shelf { flex-wrap: wrap; height: auto !important; row-gap: 14px; }
+    .reading__prints { flex-wrap: wrap; }
+    .reading__slot { width: min(320px, 90vw) !important; }
+  }
+</style>

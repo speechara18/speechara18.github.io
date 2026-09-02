@@ -1,0 +1,31 @@
+{
+  "name": { "first": "Sathwika", "last": "Peechara" },
+  "nameTelugu": { "first": "సాత్విక", "last": "పీచర" },
+  "role": "Undergraduate student",
+  "school": "University of California, San Diego",
+  "blurb": "Undergraduate student at UC San Diego, studying Computer Science with a minor in Mathematics. Regents Scholar.",
+  "currently": {
+    "label": "Currently",
+    "line": "Summer@EPFL — Scalable Computing Systems Lab, Lausanne"
+  },
+  "contact": {
+    "intro": "Open to research collaborations in federated and decentralized ML, and to talking with anyone working on distributed training systems.",
+    "cvNote": "Email me for my CV",
+    "email": "speechara@ucsd.edu",
+    "links": [
+      { "label": "Email", "text": "speechara@ucsd.edu", "href": "mailto:speechara@ucsd.edu" },
+      { "label": "GitHub", "text": "github.com/speechara18", "href": "https://github.com/speechara18" },
+      { "label": "LinkedIn", "text": "sathwika-peechara", "href": "https://www.linkedin.com/in/sathwika-peechara-9581b1231" },
+      { "label": "ORCID", "text": "0009-0008-5924-5930", "href": "https://orcid.org/0009-0008-5924-5930" }
+    ]
+  },
+  "coverPrints": [
+    { "image": "ph-hike.jpg", "caption": "San Diego", "w": 232, "h": 288, "top": 26, "left": 4, "rotate": -3.2, "tape": 78 },
+    { "image": "ph-ferrata.jpg", "caption": "via ferrata in Mürren", "w": 186, "h": 200, "top": 0, "left": 268, "rotate": 2.6, "tape": 328 },
+    { "image": "ph-ghc.jpg", "caption": "ghc 2025 with Women in Computing UCSD!", "w": 248, "h": 200, "top": 244, "left": 212, "rotate": -1.6, "tape": 300 }
+  ],
+  "teluguPrints": [
+    { "image": "ph-charminar.jpg", "caption": "Charminar", "rotate": 3.5 },
+    { "image": "ph-niloufer.jpg", "caption": "Cafe Niloufer", "rotate": -2.6 }
+  ]
+}

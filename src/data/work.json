@@ -1,0 +1,37 @@
+{
+  "print": { "image": "ph-sf.jpg", "caption": "San Francisco" },
+  "projects": [
+    {
+      "name": "OnWise",
+      "event": "CalHacks 12.0 · October 2025",
+      "tagline": "Media literacy for older adults.",
+      "summary": "A voice agent walks older adults from a piece of misinformation toward credible sources — practiced against mocked Instagram and Facebook feeds, so the first time they spot a fake isn't for real.",
+      "stack": ["React Native (Expo)", "Vapi", "OpenAI API", "Supabase"],
+      "award": null,
+      "links": [
+        { "text": "Devpost", "href": "https://devpost.com/software/onwise" },
+        { "text": "Repository", "href": "https://github.com/speechara18/cal-hacks-fa25-submission" }
+      ],
+      "hues": ["#22D3EE", "#E8367F"]
+    },
+    {
+      "name": "EmployAI",
+      "event": "UC Berkeley AI Hackathon · June 2025",
+      "tagline": "AI-powered career assistant.",
+      "summary": "Generates personalized cold emails and outreach from an OAuth sign-in. Working MVP in 24 hours; took the Groq prize out of 300+ submissions.",
+      "stack": ["React", "OAuth", "Groq API"],
+      "award": "★ Best use of Groq",
+      "links": [
+        { "text": "Devpost", "href": "https://devpost.com/software/employ-ai" },
+        { "text": "Repository", "href": "https://github.com/ssridhar128/employAI" }
+      ],
+      "hues": ["#7B4DFF", "#E8367F"]
+    }
+  ],
+  "involvement": [
+    { "role": "President, CSES Innovate", "detail": "UCSD's undergraduate research group", "tag": "Incoming", "note": null },
+    { "role": "Lead Peer Mentor", "detail": "CSE-PACE", "tag": null, "note": null },
+    { "role": "Instructional Assistant", "detail": "CSE 20 — Discrete Mathematics", "tag": null, "note": "(Minnes, Jones)", "detail2": "CSE 190 — Large Codebases", "note2": "(Soosairaj)" },
+    { "role": "Mentor, SPIS", "detail": "Summer Program for Incoming Students", "tag": null, "note": "Summer 2025" }
+  ]
+}

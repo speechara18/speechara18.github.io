@@ -1,0 +1,282 @@
+{
+  "totalPlaylists": 75,
+  "artists": [
+    {
+      "name": "Olivia Rodrigo",
+      "image": "ar-olivia-rodrigo.jpg"
+    },
+    {
+      "name": "Audrey Hobert",
+      "image": "ar-audrey-hobert.jpg"
+    },
+    {
+      "name": "Olivia Dean",
+      "image": "ar-olivia-dean.jpg"
+    },
+    {
+      "name": "Noah Kahan",
+      "image": "ar-noah-kahan.jpg"
+    }
+  ],
+  "concerts": [
+    {
+      "image": "ph-conan.jpg",
+      "alt": "Conan Gray in concert"
+    },
+    {
+      "image": "ph-marquee.jpg",
+      "alt": "Observatory North Park marquee, Jeremy Zucker"
+    },
+    {
+      "image": "ph-stage.jpg",
+      "alt": "Jeremy Zucker on stage"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "1Ie0gYGupKkJj5GB5M0cZB",
+      "name": "soft indian songs",
+      "cover": "pl-soft-indian.jpg",
+      "tracks": [
+        {
+          "id": "5PUXKVVVQ74C3gl5vKy9Li",
+          "title": "Heeriye (feat. Arijit Singh)",
+          "artist": "Jasleen Royal, Arijit Singh, Dulquer Salmaan",
+          "ms": 194857,
+          "art": "tr-0-0.jpg"
+        },
+        {
+          "id": "4UMIv5jd9gK98a39BQRD9X",
+          "title": "Kesariya",
+          "artist": "Pritam, Arijit Singh, Amitabh Bhattacharya",
+          "ms": 268164,
+          "art": "tr-0-1.jpg"
+        },
+        {
+          "id": "3xMHXmedL5Rvfxmiar9Ryv",
+          "title": "Chaleya",
+          "artist": "Anirudh Ravichander, Arijit Singh, Shilpa Rao, Kumaar",
+          "ms": 200373,
+          "art": "tr-0-2.jpg"
+        },
+        {
+          "id": "3yHyiUDJdz02FZ6jfUbsmY",
+          "title": "Satranga (From \"ANIMAL\")",
+          "artist": "Arijit Singh, Shreyas Puranik, Siddharth - Garima",
+          "ms": 271169,
+          "art": "tr-0-3.jpg"
+        },
+        {
+          "id": "4vrpvlcDM3uze5PoOgZpoV",
+          "title": "Dil Haareya",
+          "artist": "Arijit Singh, Vivian Richard, JUNO",
+          "ms": 239835,
+          "art": "tr-0-4.jpg"
+        },
+        {
+          "id": "6FjbAnaPRPwiP3sciEYctO",
+          "title": "Raabta",
+          "artist": "Pritam, Arijit Singh",
+          "ms": 243578,
+          "art": "tr-0-5.jpg"
+        }
+      ]
+    },
+    {
+      "id": "3BD0TbyZBPa7UpWD3ycoSu",
+      "name": "classical covers",
+      "cover": "pl-classical.jpg",
+      "tracks": [
+        {
+          "id": "3ZpdOnmZvlJVCuMGMYDNQO",
+          "title": "In My Blood",
+          "artist": "Vitamin String Quartet",
+          "ms": 210626,
+          "art": "tr-1-0.jpg"
+        },
+        {
+          "id": "66iP3U2QOKgevrnrbWk53S",
+          "title": "thank u, next",
+          "artist": "Vitamin String Quartet",
+          "ms": 206720,
+          "art": "tr-1-1.jpg"
+        },
+        {
+          "id": "2fuiA0FQANMrcr2jXMc0nP",
+          "title": "Wildest Dreams",
+          "artist": "Duomo",
+          "ms": 203293,
+          "art": "tr-1-2.jpg"
+        },
+        {
+          "id": "1qOsHMitiWT4Zhx9ICzmjW",
+          "title": "bad guy",
+          "artist": "Vitamin String Quartet",
+          "ms": 193226,
+          "art": "tr-1-3.jpg"
+        },
+        {
+          "id": "3oh7ZiaBgHj4sLxdMEUSJx",
+          "title": "Girls Like You",
+          "artist": "Vitamin String Quartet",
+          "ms": 203440,
+          "art": "tr-1-4.jpg"
+        },
+        {
+          "id": "6M4CKv0mfBDXKg8uIphjG0",
+          "title": "Diamonds",
+          "artist": "Hannah V, Joe Rodwell",
+          "ms": 116170,
+          "art": "tr-1-5.jpg"
+        }
+      ]
+    },
+    {
+      "id": "5qioDcglrqgRSYN9BZRdUd",
+      "name": "on repeats",
+      "cover": "pl-on-repeats.jpg",
+      "tracks": [
+        {
+          "id": "6ZAuQOgLrNQb9s7BXheuTy",
+          "title": "Sue me",
+          "artist": "Audrey Hobert",
+          "ms": 170320,
+          "art": "tr-2-0.jpg"
+        },
+        {
+          "id": "1ezG13QuTllPjoq8QO82a9",
+          "title": "The Hardest Part",
+          "artist": "Olivia Dean",
+          "ms": 176048,
+          "art": "tr-2-1.jpg"
+        },
+        {
+          "id": "6LJYBq1h5GElQO4sKFdRA9",
+          "title": "serena joy",
+          "artist": "Olivia Rodrigo",
+          "ms": 185838,
+          "art": "tr-2-2.jpg"
+        },
+        {
+          "id": "5va7AdTu5BWzZcziPkdxSP",
+          "title": "Love I You",
+          "artist": "ROLE MODEL",
+          "ms": 262057,
+          "art": "tr-2-3.jpg"
+        },
+        {
+          "id": "4bDlONk2X1TMBHKaf8tjCn",
+          "title": "Minibar",
+          "artist": "Gracie Abrams",
+          "ms": 120340,
+          "art": "tr-2-4.jpg"
+        },
+        {
+          "id": "2hAQCoAswuQ643VhIuRC2p",
+          "title": "The Governor’s Waltz",
+          "artist": "Phoebe Bridgers",
+          "ms": 207205,
+          "art": "tr-2-5.jpg"
+        }
+      ]
+    },
+    {
+      "id": "0GPmINdAxJkbvsF4Imi7GM",
+      "name": "you're on a drive at 2am with your best friend",
+      "cover": "pl-2am-drive.jpg",
+      "tracks": [
+        {
+          "id": "55cwGtYrExG7slEAor5jeR",
+          "title": "rocket science",
+          "artist": "vaultboy",
+          "ms": 152987,
+          "art": "tr-3-0.jpg"
+        },
+        {
+          "id": "7BWvtYsoM6KzgsXXVpYPqA",
+          "title": "Tired",
+          "artist": "NIve",
+          "ms": 229840,
+          "art": "tr-3-1.jpg"
+        },
+        {
+          "id": "7uzmGiiJyRfuViKKK3lVmR",
+          "title": "Mine",
+          "artist": "Bazzi",
+          "ms": 131064,
+          "art": "tr-3-2.jpg"
+        },
+        {
+          "id": "0rKtyWc8bvkriBthvHKY8d",
+          "title": "SLOW DANCING IN THE DARK",
+          "artist": "Joji",
+          "ms": 209273,
+          "art": "tr-3-3.jpg"
+        },
+        {
+          "id": "4VM8y5Tx6UBxzfuLvYrhFf",
+          "title": "Drugs & The Internet",
+          "artist": "LAUV",
+          "ms": 178560,
+          "art": "tr-3-4.jpg"
+        },
+        {
+          "id": "0EAzlhtMYxRb6wbi6KnPjC",
+          "title": "The Other",
+          "artist": "LAUV",
+          "ms": 189333,
+          "art": "tr-3-5.jpg"
+        }
+      ]
+    },
+    {
+      "id": "6LJs9hHkqmWd0YwV2DBgLY",
+      "name": "you're travelling the world with your best friend",
+      "cover": "pl-travelling.jpg",
+      "tracks": [
+        {
+          "id": "6l0Ky2PycJV1Bz88kFeVGL",
+          "title": "Capital Letters",
+          "artist": "Hailee Steinfeld, BloodPop®",
+          "ms": 219373,
+          "art": "tr-4-0.jpg"
+        },
+        {
+          "id": "0M1A9wInEHilyWkh4I8tWo",
+          "title": "Lost In The Wild",
+          "artist": "WALK THE MOON",
+          "ms": 235290,
+          "art": "tr-4-1.jpg"
+        },
+        {
+          "id": "0d2iYfpKoM0QCKvcLCkBao",
+          "title": "Eastside (with Halsey & Khalid)",
+          "artist": "benny blanco, Halsey, Khalid",
+          "ms": 173799,
+          "art": "tr-4-2.jpg"
+        },
+        {
+          "id": "3kGfazcbVvVkuZunzlLgTD",
+          "title": "Came Here for Love",
+          "artist": "Sigala, Ella Eyre",
+          "ms": 202999,
+          "art": "tr-4-3.jpg"
+        },
+        {
+          "id": "2P91MQbaiQOfbiz9VqhqKQ",
+          "title": "I Like Me Better",
+          "artist": "LAUV",
+          "ms": 197436,
+          "art": "tr-4-4.jpg"
+        },
+        {
+          "id": "2GiJYvgVaD2HtM8GqD9EgQ",
+          "title": "Electric Love",
+          "artist": "BØRNS",
+          "ms": 218106,
+          "art": "tr-4-5.jpg"
+        }
+      ]
+    }
+  ]
+}

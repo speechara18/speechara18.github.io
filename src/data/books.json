@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "known-men",
+    "title": "I Who Have Never Known Men",
+    "author": "Jacqueline Harpman",
+    "status": "Reading now",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-known-men.jpg",
+    "note": ""
+  },
+  {
+    "slug": "katabasis",
+    "title": "Katabasis",
+    "author": "R. F. Kuang",
+    "status": "Reading now",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-katabasis.jpg",
+    "note": ""
+  },
+  {
+    "slug": "on-earth",
+    "title": "On Earth We're Briefly Gorgeous",
+    "author": "Ocean Vuong",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-on-earth.jpg",
+    "note": ""
+  },
+  {
+    "slug": "babel",
+    "title": "Babel",
+    "author": "R. F. Kuang",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-babel.jpg",
+    "note": ""
+  },
+  {
+    "slug": "little-life",
+    "title": "A Little Life",
+    "author": "Hanya Yanagihara",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-little-life.jpg",
+    "note": ""
+  },
+  {
+    "slug": "my-friends",
+    "title": "My Friends",
+    "author": "Fredrik Backman",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-my-friends.jpg",
+    "note": ""
+  },
+  {
+    "slug": "tuesdays",
+    "title": "Tuesdays with Morrie",
+    "author": "Mitch Albom",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-tuesdays.jpg",
+    "note": ""
+  },
+  {
+    "slug": "nightingale",
+    "title": "The Nightingale",
+    "author": "Kristin Hannah",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-nightingale.jpg",
+    "note": ""
+  },
+  {
+    "slug": "kulti",
+    "title": "Kulti",
+    "author": "Mariana Zapata",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-kulti.jpg",
+    "note": ""
+  },
+  {
+    "slug": "woven",
+    "title": "This Woven Kingdom",
+    "author": "Tahereh Mafi",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-woven.jpg",
+    "note": ""
+  },
+  {
+    "slug": "ember",
+    "title": "An Ember in the Ashes",
+    "author": "Sabaa Tahir",
+    "status": "Up next",
+    "series": "An Ember in the Ashes",
+    "seriesCount": 4,
+    "cover": "bk-ember.jpg",
+    "note": ""
+  },
+  {
+    "slug": "sunrise",
+    "title": "Sunrise on the Reaping",
+    "author": "Suzanne Collins",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-sunrise.jpg",
+    "note": ""
+  },
+  {
+    "slug": "poppy-war",
+    "title": "The Poppy War",
+    "author": "R. F. Kuang",
+    "status": "Up next",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-poppy-war.jpg",
+    "note": ""
+  },
+  {
+    "slug": "love-hyp",
+    "title": "The Love Hypothesis",
+    "author": "Ali Hazelwood",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-love-hyp.jpg",
+    "note": ""
+  },
+  {
+    "slug": "love-theo",
+    "title": "Love, Theoretically",
+    "author": "Ali Hazelwood",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-love-theo.jpg",
+    "note": ""
+  },
+  {
+    "slug": "yellowface",
+    "title": "Yellowface",
+    "author": "R. F. Kuang",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-yellowface.jpg",
+    "note": ""
+  },
+  {
+    "slug": "kite-runner",
+    "title": "The Kite Runner",
+    "author": "Khaled Hosseini",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-kite-runner.jpg",
+    "note": ""
+  },
+  {
+    "slug": "bge",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Nietzsche",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-bge.jpg",
+    "note": ""
+  },
+  {
+    "slug": "dorian",
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-dorian.jpg",
+    "note": ""
+  },
+  {
+    "slug": "salt-sorrows",
+    "title": "House of Salt and Sorrows",
+    "author": "Erin A. Craig",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-salt-sorrows.jpg",
+    "note": ""
+  },
+  {
+    "slug": "romanov",
+    "title": "Romanov",
+    "author": "Nadine Brandes",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-romanov.jpg",
+    "note": ""
+  },
+  {
+    "slug": "sharp",
+    "title": "Sharp Objects",
+    "author": "Gillian Flynn",
+    "status": "Read",
+    "series": null,
+    "seriesCount": null,
+    "cover": "bk-sharp.jpg",
+    "note": ""
+  },
+  {
+    "slug": "metal",
+    "title": "Metal Slinger",
+    "author": "Rachel Schneider",
+    "status": "Read",
+    "series": "Fire &amp; Metal",
+    "seriesCount": 2,
+    "cover": "bk-metal.jpg",
+    "note": ""
+  },
+  {
+    "slug": "binding13",
+    "title": "Binding 13",
+    "author": "Chloe Walsh",
+    "status": "Read",
+    "series": "Boys of Tommen",
+    "seriesCount": 5,
+    "cover": "bk-binding13.jpg",
+    "note": ""
+  },
+  {
+    "slug": "tog",
+    "title": "Throne of Glass",
+    "author": "Sarah J. Maas",
+    "status": "Read",
+    "series": "Throne of Glass",
+    "seriesCount": 8,
+    "cover": "bk-tog.jpg",
+    "note": ""
+  },
+  {
+    "slug": "city-bones",
+    "title": "City of Bones",
+    "author": "Cassandra Clare",
+    "status": "Read",
+    "series": "The Mortal Instruments",
+    "seriesCount": 6,
+    "cover": "bk-city-bones.jpg",
+    "note": ""
+  },
+  {
+    "slug": "clock-angel",
+    "title": "Clockwork Angel",
+    "author": "Cassandra Clare",
+    "status": "Read",
+    "series": "The Infernal Devices",
+    "seriesCount": 3,
+    "cover": "bk-clock-angel.jpg",
+    "note": ""
+  },
+  {
+    "slug": "lady-mid",
+    "title": "Lady Midnight",
+    "author": "Cassandra Clare",
+    "status": "Read",
+    "series": "The Dark Artifices",
+    "seriesCount": 3,
+    "cover": "bk-lady-mid.jpg",
+    "note": ""
+  },
+  {
+    "slug": "selection",
+    "title": "The Selection",
+    "author": "Kiera Cass",
+    "status": "Read",
+    "series": "The Selection",
+    "seriesCount": 5,
+    "cover": "bk-selection.jpg",
+    "note": ""
+  },
+  {
+    "slug": "hunger",
+    "title": "The Hunger Games",
+    "author": "Suzanne Collins",
+    "status": "Read",
+    "series": "The Hunger Games",
+    "seriesCount": 3,
+    "cover": "bk-hunger.jpg",
+    "note": ""
+  }
+]

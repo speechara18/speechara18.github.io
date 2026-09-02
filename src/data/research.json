@@ -1,0 +1,71 @@
+{
+  "publications": [
+    {
+      "title": "REVERB-FL",
+      "authorship": "First author",
+      "venue": "IEEE TASLP · Vol. 34 · 2026",
+      "venueFull": "IEEE Transactions on Audio, Speech and Language Processing",
+      "summary": "A server-side defense for federated audio classification. The server keeps a small reserve set and retrains on it around each aggregation, which limits what poisoned clients can do to the global model.",
+      "writtenAt": "ASPIRE Lab\nUC San Diego",
+      "advisor": "Prof. Rajeev Sahay",
+      "links": [
+        { "text": "doi.org/10.1109/TASLPRO.2026.3695314", "href": "https://doi.org/10.1109/TASLPRO.2026.3695314" },
+        { "text": "arXiv:2512.13647", "href": "https://arxiv.org/abs/2512.13647" }
+      ],
+      "pending": null
+    },
+    {
+      "title": "Cellery",
+      "authorship": "Second author",
+      "venue": "ACM UIST · 2026",
+      "venueFull": "ACM Symposium on User Interface Software and Technology",
+      "summary": "A spreadsheet system with a more expressive formula language.",
+      "writtenAt": "Salad Lab\nUC San Diego",
+      "advisor": "Prof. Michael Coblenz",
+      "links": [],
+      "pending": "ACM DL link — on publication"
+    }
+  ],
+  "labs": [
+    {
+      "name": "Scalable Computing Systems Lab",
+      "place": "EPFL · Lausanne",
+      "dates": "Summer 2026",
+      "role": "Summer@EPFL Intern",
+      "summary": "Decentralized fine-tuning and poisoning/backdoor defenses for peer-to-peer LLMs.",
+      "advisor": "Prof. Anne-Marie Kermarrec",
+      "mentors": "Martijn de Vos, Sayan Biswas, Jade Garcia Bourrée, Milos Vujasinovic, Maxime Jacovella",
+      "current": true
+    },
+    {
+      "name": "ASPIRE Lab",
+      "place": "UC San Diego",
+      "dates": "Jan 2025 – Mar 2026",
+      "role": "Undergraduate Researcher",
+      "summary": "Federated learning robustness. Produced REVERB-FL.",
+      "advisor": "Prof. Rajeev Sahay",
+      "mentors": null,
+      "current": false
+    },
+    {
+      "name": "Salad Lab",
+      "place": "UC San Diego",
+      "dates": "Sep 2025 – Apr 2026",
+      "role": "Undergraduate Researcher",
+      "summary": "HCI research on spreadsheet systems. Co-designed the user study and contributed to the system.",
+      "advisor": "Prof. Michael Coblenz",
+      "mentors": "Jacob Yim",
+      "current": false
+    },
+    {
+      "name": "Visual Computing Lab",
+      "place": "UC San Diego",
+      "dates": "Sep 2025 – May 2026",
+      "role": "ERSP Researcher",
+      "summary": "Contributed to NERFIFY (CVPR 2026 Highlight) through the Early Research Scholars Program.",
+      "advisor": "Prof. Manmohan Chandraker",
+      "mentors": "Kunal Gupta",
+      "current": false
+    }
+  ]
+}

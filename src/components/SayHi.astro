@@ -1,0 +1,81 @@
+---
+import site from '../data/site.json';
+const { contact } = site;
+const year = new Date().getFullYear();
+---
+
+<section id="say-hi" class="wrap sayhi">
+  <div class="runhead">
+    <span class="mono runhead__l">Sathwika Peechara</span>
+    <span class="mono runhead__l">Say hi</span>
+  </div>
+
+  <div class="sayhi__grid">
+    <div class="sayhi__left">
+      <h2 class="blk sayhi__title">Say<br />Hi!</h2>
+      <p class="ser sayhi__intro">{contact.intro}</p>
+      <a class="mono sayhi__cta" href={`mailto:${contact.email}?subject=CV%20request`}>{contact.cvNote} ↗</a>
+    </div>
+
+    <ul class="links">
+      {contact.links.map((l) => (
+        <li class="links__row">
+          <span class="lbl links__label">{l.label}</span>
+          <a class="mono links__value" href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">{l.text}</a>
+          <span class="mono links__arrow" aria-hidden="true">↗</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <footer class="colophon">
+    <p class="mono colophon__set">Set in Archivo Black, Instrument Serif and Space Mono. Built with Astro, hosted on GitHub Pages.</p>
+    <div class="colophon__end">
+      <span class="mono">© {year} Sathwika Peechara</span>
+      <a class="mono" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .sayhi { padding-bottom: 30px; }
+  .runhead__l { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  .sayhi__grid { display: flex; gap: 60px; padding-top: 50px; align-items: flex-start; }
+  .sayhi__left { width: 520px; flex-shrink: 0; }
+  .sayhi__title {
+    font-size: clamp(52px, 6vw, 82px);
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  .sayhi__intro { font-size: 27px; line-height: 1.3; margin: 24px 0 0; }
+  .sayhi__cta {
+    display: inline-block; margin-top: 26px;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    background: var(--accent); color: var(--on-accent);
+    border: 2px solid var(--text); box-shadow: 5px 5px 0 var(--text);
+    padding: 11px 16px;
+  }
+  .sayhi__cta:hover { color: var(--on-accent); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--text); }
+
+  .links { flex-grow: 1; list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--text); }
+  .links__row { display: flex; align-items: baseline; gap: 24px; padding: 19px 0; border-bottom: 2px solid var(--rule); }
+  .links__row:last-child { border-bottom-width: 3px; border-bottom-color: var(--text); }
+  .links__label { width: 128px; flex-shrink: 0; }
+  .links__value { flex-grow: 1; min-width: 0; font-size: 19px; letter-spacing: 0.01em; word-break: break-word; }
+  .links__arrow { font-size: 17px; color: var(--accent-ink); }
+
+  .colophon { border-top: 1px solid var(--rule); margin-top: 46px; padding: 26px 0 10px; display: flex; gap: 60px; align-items: flex-end; }
+  .colophon__set { font-size: 12px; line-height: 1.7; color: var(--body); width: 520px; flex-shrink: 0; margin: 0; }
+  .colophon__end { flex-grow: 1; display: flex; align-items: flex-end; justify-content: space-between; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .sayhi__grid, .colophon { flex-direction: column; gap: 26px; }
+    .sayhi__left, .colophon__set { width: 100%; }
+    .links__row { flex-wrap: wrap; gap: 8px 16px; }
+    .links__label { width: 100%; }
+  }
+</style>
