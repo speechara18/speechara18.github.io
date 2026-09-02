@@ -79,3 +79,27 @@ One-time setup: **Settings → Pages → Source → GitHub Actions**. If Source 
 The leftover `index.md` at the repo root is from the old Jekyll placeholder. Astro serves
 `src/pages/index.astro` instead, and only `dist/` gets deployed, so it's inert — safe to
 delete whenever.
+
+### If CI fails with "Cannot find native binding"
+
+Astro's bundler ships a separate native binary per platform, and npm sometimes records
+only *this* machine's binary in `package-lock.json` ([npm/cli#4828][bug]). The build then
+passes on Windows and fails on the Linux runner.
+
+npm won't fix this in place — with the old lockfile or `node_modules/` present it keeps or
+prunes what's already there. Resolve it from `package.json` alone, in an empty directory:
+
+```bash
+mkdir /tmp/lock && cp package.json /tmp/lock && cd /tmp/lock
+npm install --package-lock-only          # resolves every platform
+cp package-lock.json /path/to/this/repo
+```
+
+Then `npm ci && npm run build` here to check it. A correct lockfile has ~15
+`@rolldown/binding-*` entries, `linux-x64-gnu` among them:
+
+```bash
+grep -c '@rolldown/binding-' package-lock.json
+```
+
+[bug]: https://github.com/npm/cli/issues/4828
