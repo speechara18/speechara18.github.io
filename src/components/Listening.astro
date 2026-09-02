@@ -48,10 +48,11 @@ const clock = (ms) => {
     </div>
 
     <div class="deck__mid">
-      <button class="arm" id="arm" type="button" aria-label="Play or pause"></button>
-      <span class="pivot" aria-hidden="true"></span>
+      <div class="turntable">
+        <button class="arm" id="arm" type="button" aria-label="Play or pause"></button>
+        <span class="pivot" aria-hidden="true"></span>
 
-      <div class="platterwrap" id="platter-hit" role="button" tabindex="0" aria-label="Play or pause">
+        <div class="platterwrap" id="platter-hit" role="button" tabindex="0" aria-label="Play or pause">
         <div class="disc">
           <div class="platter">
             <div class="platter__screen"></div>
@@ -69,6 +70,7 @@ const clock = (ms) => {
             </div>
             <span class="spindle"></span>
           </div>
+        </div>
         </div>
       </div>
 
@@ -156,7 +158,9 @@ const clock = (ms) => {
 
 <style>
   section { padding-bottom: 34px; position: relative; }
-  .deck { display: flex; gap: 40px; align-items: flex-start; padding-top: 38px; }
+  /* One knob for the whole turntable. Every part below is a fraction of it, so the
+     deck grows with the viewport and the stylus still lands where it should. */
+  .deck { --platter: clamp(372px, 30vw, 620px); display: flex; gap: 40px; align-items: flex-start; padding-top: 38px; }
 
   .deck__left { width: 290px; flex-shrink: 0; }
   .sleeves { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -183,21 +187,33 @@ const clock = (ms) => {
   .concert--1 { top: 64px; left: 90px; transform: rotate(3.5deg); }
   .concert--2 { top: 204px; left: 38px; transform: rotate(-1.5deg); }
 
-  .deck__mid { flex-grow: 1; display: flex; flex-direction: column; align-items: center; position: relative; padding-top: 70px; }
+  /* headroom for the arm, which reaches above the platter by ~0.11 of its width */
+  .deck__mid { flex-grow: 1; display: flex; flex-direction: column; align-items: center; position: relative; padding-top: calc(var(--platter) * 0.19); }
+  .turntable { position: relative; width: var(--platter); height: var(--platter); }
 
   /* pivot at the platter's top-right: 0deg parks the arm horizontal and clear of the
      rim, -28deg lands the stylus 114px from the spindle, between label and rim */
   .arm {
-    position: absolute; top: 38px; right: 110px; width: 210px; height: 12px;
+    position: absolute; top: calc(var(--platter) * -0.086); right: calc(var(--platter) * -0.036);
+    width: calc(var(--platter) * 0.565); height: calc(var(--platter) * 0.032);
     background: var(--text); transform-origin: right center; transform: rotate(0deg);
     border: 0; padding: 0; cursor: pointer; z-index: 4;
     transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .arm::after { content: ''; position: absolute; left: -3px; top: -6px; width: 24px; height: 24px; background: var(--text); }
+  .arm::after {
+    content: ''; position: absolute;
+    left: calc(var(--platter) * -0.008); top: calc(var(--platter) * -0.016);
+    width: calc(var(--platter) * 0.065); height: calc(var(--platter) * 0.065);
+    background: var(--text);
+  }
   .deck.is-playing .arm { transform: rotate(-28deg); }
-  .pivot { position: absolute; top: 29px; right: 95px; width: 30px; height: 30px; border: 3px solid var(--text); background: var(--accent); z-index: 5; }
+  .pivot {
+    position: absolute; top: calc(var(--platter) * -0.110); right: calc(var(--platter) * -0.036);
+    width: calc(var(--platter) * 0.081); height: calc(var(--platter) * 0.081);
+    border: 3px solid var(--text); background: var(--accent); z-index: 5;
+  }
 
-  .platterwrap { position: relative; width: 372px; height: 372px; cursor: pointer; }
+  .platterwrap { position: absolute; inset: 0; cursor: pointer; }
   .disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; border: 3px solid var(--text); box-shadow: 14px 14px 0 var(--text); background: var(--card); }
   .platter {
     position: absolute; inset: 0; border-radius: 50%;
@@ -215,16 +231,19 @@ const clock = (ms) => {
     background-size: 5px 5px;
   }
   .label {
-    position: absolute; left: 50%; top: 50%; width: 162px; height: 162px; margin: -81px 0 0 -81px;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: calc(var(--platter) * 0.435); height: calc(var(--platter) * 0.435);
     border-radius: 50%; border: 3px solid var(--text); overflow: hidden; background: var(--card);
   }
   .label img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 260ms ease; }
   .label img.is-on { opacity: 1; }
-  .spindle { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid var(--text); background: var(--ground); }
+  .spindle {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: calc(var(--platter) * 0.108); height: calc(var(--platter) * 0.108); border-radius: 50%; border: 3px solid var(--text); background: var(--ground); }
 
   .deck__from { margin-top: 26px; }
-  .deck__track { font-size: 25px; line-height: 1.12; margin-top: 9px; text-align: center; max-width: 430px; }
-  .deck__artist { font-size: 13px; line-height: 1.5; margin-top: 8px; text-align: center; max-width: 430px; color: var(--body); }
+  .deck__track { font-size: clamp(25px, 2vw, 34px); line-height: 1.12; margin-top: 9px; text-align: center; max-width: calc(var(--platter) * 1.16); }
+  .deck__artist { font-size: 13px; line-height: 1.5; margin-top: 8px; text-align: center; max-width: calc(var(--platter) * 1.16); color: var(--body); }
 
   .transport { display: flex; align-items: center; gap: 13px; margin-top: 20px; }
   .btn {
@@ -239,7 +258,7 @@ const clock = (ms) => {
   .deck.is-playing .icon--play { display: none; }
   .deck.is-playing .icon--pause { display: block; }
 
-  .scrub { width: 372px; max-width: 100%; margin-top: 22px; }
+  .scrub { width: var(--platter); max-width: 100%; margin-top: 22px; }
   .scrub__track { height: 14px; border: 3px solid var(--text); background: var(--card); }
   .scrub__fill { height: 100%; width: 0%; background: var(--accent); transition: width 400ms linear; }
   .scrub__times { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; }
@@ -247,7 +266,7 @@ const clock = (ms) => {
 
   .embed { position: absolute; left: -10000px; top: 0; width: 360px; height: 80px; overflow: hidden; }
 
-  .liner { width: 336px; flex-shrink: 0; border: 3px solid var(--text); background: var(--card); box-shadow: 9px 9px 0 var(--accent); }
+  .liner { width: clamp(336px, 21vw, 440px); flex-shrink: 0; border: 3px solid var(--text); background: var(--card); box-shadow: 9px 9px 0 var(--accent); }
   .liner__head { background: var(--text); color: var(--ground); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 10px 16px; }
   .liner__body { padding: 18px 18px 22px; }
 
@@ -293,7 +312,7 @@ const clock = (ms) => {
     .concert--2 { left: 60px; top: 160px; }
   }
   @media (max-width: 560px) {
-    .platterwrap { width: 300px; height: 300px; }
+    .deck { --platter: min(300px, 82vw); }
     .arm, .pivot { display: none; }
     .deck__mid { padding-top: 20px; }
   }

@@ -22,8 +22,11 @@
   --cyan: #22d3ee;
   --lilac: #a78bfa;
 
-  --measure: 1440px;
-  --gutter: 56px;
+  /* The shell tracks the viewport instead of parking in a fixed column: never
+     edge-to-edge at any size with the gutter scaling, out to a 2200 ceiling so
+     prose doesn't run to unreadable line lengths on an ultrawide. */
+  --measure: 2200px;
+  --gutter: clamp(28px, 4vw, 100px);
 }
 
 * { box-sizing: border-box; }
